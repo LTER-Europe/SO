@@ -1,3 +1,4 @@
+@prefix cc: <http://creativecommons.org/ns#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
@@ -6,8 +7,9 @@
 @prefix euvoc: <http://publications.europa.eu/ontology/euvoc#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix iop: <https://w3id.org/iadopt/ont/> .
+@prefix mod: <https://w3id.org/mod#> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
-@prefix omv: <http://omv.ontoware.org/2005/05/ontology> .
+@prefix omv: <http://omv.ontoware.org/2005/05/ontology#> .
 @prefix org: <http://www.w3.org/ns/org#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pav: <http://purl.org/pav/> .
@@ -18,20 +20,16 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <http://schema.org/> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix skosthes: <http://purl.org/iso25964/skos-thes#> .
 @prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
 @prefix so: <http://vocabs.lter-europe.net/so/> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix voaf: <http://purl.org/vocommons/voaf#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix schema: <http://schema.org/>.
-@prefix iop:   <https://w3id.org/iadopt/ont/> .
-@prefix puv: <https://w3id.org/env/puv#> .
-@prefix sosa: <http://www.w3.org/ns/sosa/> .
-@prefix obo: <http://purl.obolibrary.org/obo/> .
 
 iop:constrains  a     owl:ObjectProperty ;
         rdfs:comment  "A Constraint constrains an Entity having a role in the Variable description." ;
@@ -74,14 +72,14 @@ iop:hasProperty  a    owl:ObjectProperty ;
 puv:uom
   a owl:ObjectProperty ;
   rdfs:comment "scale or unit of measurement" ;
-  rdfs:label "unit-of-measurement " ;
+  rdfs:label "unit-of-measurement" ;
   rdfs:range puv:UnitOfMeasurement .
 
 puv:statistic
   a owl:ObjectProperty ;
   rdfs:comment "statistical treatment" ;
   rdfs:domain puv:Parameter ;
-  rdfs:label "statistic " ;
+  rdfs:label "statistic" ;
   rdfs:range puv:ParameterStatistic .
 
 puv:method
@@ -90,7 +88,7 @@ puv:method
   rdfs:label "method" ;
   rdfs:range puv:Method .
 
-sosa:madeBySensor 
+sosa:madeBySensor
   a owl:ObjectProperty ;
   rdfs:label "made by sensor"@en ;
   skos:definition "Relation between an Observation and the Sensor which made the Observation."@en ;
@@ -101,728 +99,754 @@ sosa:madeBySensor
   rdfs:isDefinedBy sosa: .
 
 obo:RO_0002351
- a owl:ObjectProperty ; 
- rdfs:label "has member"@en ;
- rdf:comment "has member is a mereological relation between a collection and an item."@en ;
- owl:inverseOf obo:RO_0002350 .
+  a owl:ObjectProperty ;
+  rdfs:label "has member"@en ;
+  rdfs:comment "has member is a mereological relation between a collection and an item."@en ;
+  owl:inverseOf obo:RO_0002350 .
 
 
 <http://vocabs.lter-europe.net/so/> a skos:ConceptScheme;
-  <http://omv.ontoware.org/2005/05/ontologyacronym> "SO"@en;
-  <http://omv.ontoware.org/2005/05/ontologykeywords> et:21672;
-  <http://omv.ontoware.org/2005/05/ontologyknownUsage> "annotation of observation data"@en;
-  <http://omv.ontoware.org/2005/05/ontologyresourceLocator> <https://raw.githubusercontent.com/LTER-Europe/SO/main/standard-observations.ttl>;
+  cc:morePermissions <https://github.com/LTER-Europe/SO/blob/main/LICENSE>;
+  cc:useGuidelines <https://github.com/LTER-Europe/SO#readme>;
+  omv:acronym "SO"@en;
+  omv:conformsToKnowledgeRepresentationParadigm <http://www.w3.org/2004/02/skos/core#>;
+  omv:designedForOntologyTask omv:AnnotationTask;
+  omv:endorsedBy <https://ror.org/0445b1867>, <https://ror.org/04mpv5r98>;
+  omv:keywords et:21672;
+  omv:knownUsage "annotation of observation data"@en;
+  omv:resourceLocator <https://raw.githubusercontent.com/LTER-Europe/SO/main/standard-observations.ttl>;
+  omv:usedOntologyEngineeringMethodology "Spreadsheet-based development (Google Sheets) with automated RDF generation via sheet2rdf/xls2rdf and versioned GitHub releases."@en;
+  omv:usedOntologyEngineeringTool <https://github.com/fair-data-collective/sheet2rdf>;
+  dct:accessRights "public"@en;
+  dct:accrualMethod <https://github.com/LTER-Europe/SO/issues>;
+  dct:accrualPeriodicity <http://purl.org/cld/freq/irregular>;
+  dct:accrualPolicy "The Standard Observations are defined by the eLTER RI. Changes are proposed via GitHub issues, agreed with the eLTER Standard Observations coordination and released through the sheet2rdf workflow."@en;
   dct:audience schema:Researcher;
-  dct:contributor <https://ror.org/013vyke20>, <https://ror.org/04zaypm56>;
-  dct:created "2023-08-16"@en;
+  dct:bibliographicCitation "Zacharias, S., et al. (2026). Achieving harmonized and integrated long-term environmental observation of essential ecosystem variables – the eLTER framework of standard observations. Earth's Future. https://doi.org/10.1029/2025EF006743"@en;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://ror.org/013vyke20>,
+    <https://ror.org/04zaypm56>;
+  dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>, <https://orcid.org/0000-0002-7997-219X>;
   dct:description "Thesaurus for eLTER Standard Observations"@en;
-  dct:language "en"@en;
+  dct:hasFormat <https://raw.githubusercontent.com/LTER-Europe/SO/main/standard-observations.csv>,
+    <https://raw.githubusercontent.com/LTER-Europe/SO/main/standard-observations.xlsx>;
+  dct:language <http://id.loc.gov/vocabulary/iso639-1/en>;
   dct:license <https://creativecommons.org/licenses/by/4.0/>;
-  dct:modified "2025-12-12"@en;
+  dct:modified "2026-12-04"^^xsd:date;
   dct:publisher <https://ror.org/00pggkr55>;
+  dct:relation <http://vocabs.lter-europe.net/EnvThes/>, <http://vocabs.lter-europe.net/elter_cl/>;
+  dct:rightsHolder <https://ror.org/0445b1867>;
+  dct:source <https://doi.org/10.1029/2025EF006743>, <https://elter-ri.eu/standard-observations-spheres>;
   dct:title "eLTER Standard Observations"@en;
-  schema:includedInDataCatalog <https://ecoportal.lifewatch.eu/ontologies/>, <https://vocabs.lter-europe.net/en/>;
-  doap:repository <https://ecoportal.lifewatch.eu/ontologies/>;
-  owl:ontolgoyIRI <http://vocabs.lter-europe.net/so/>;
-  owl:versionInfo "1.1.5"@en;
+  vann:preferredNamespacePrefix "so";
+  vann:preferredNamespaceUri <http://vocabs.lter-europe.net/so/>;
+  voaf:hasEquivalencesWith <http://vocabs.lter-europe.net/EnvThes/>;
+  voaf:metadataVoc <http://creativecommons.org/ns#>, <http://omv.ontoware.org/2005/05/ontology#>,
+    <http://purl.org/dc/terms/>, <http://purl.org/vocab/vann/>, <http://purl.org/vocommons/voaf#>,
+    <http://schema.org/>, <http://usefulinc.com/ns/doap#>, <http://www.w3.org/2004/02/skos/core#>,
+    <http://xmlns.com/foaf/0.1/>, <https://w3id.org/mod#>;
+  voaf:similar <http://vocabs.lter-europe.net/EnvThes/>;
+  schema:maintainer <https://orcid.org/0000-0002-7997-219X>;
+  doap:repository <https://github.com/LTER-Europe/SO>;
+  owl:imports <http://www.w3.org/2004/02/skos/core>;
+  owl:ontologyIRI <http://vocabs.lter-europe.net/so/>;
+  owl:versionIRI <https://github.com/LTER-Europe/SO/releases/tag/v1.2.0>;
+  owl:versionInfo "1.2.0";
   skos:hasTopConcept so:c1, so:c2, so:c3, so:c4, so:c5;
-  skos:prefLabel "eLTER SOs"@en .
+  skos:prefLabel "eLTER SOs"@en;
+  sd:endpoint <https://sparql.ecoportal.lifewatch.eu/sparql>;
+  foaf:homepage <https://vocabs.lter-europe.net/so/en/>;
+  mod:competencyQuestion "Which EnvThes parameters are covered by a given eLTER Standard Observation?"@en,
+    "Which eLTER Standard Observations belong to a given sphere (atmosphere, biosphere, geosphere, hydrosphere, sociosphere)?"@en .
 
 so:027 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_027"@en;
+  skos:notation "SOATM_027";
   skos:prefLabel "Meteorological data"@en .
 
 so:028 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_028"@en;
+  skos:notation "SOATM_028";
   skos:prefLabel "Radiation"@en .
 
 so:098 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_098"@en;
+  skos:notation "SOATM_098";
   skos:prefLabel "Soil heat flux"@en .
 
 so:103 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_103"@en;
+  skos:notation "SOATM_103";
   skos:prefLabel "Atmospheric deposition in precipitation"@en .
 
 so:108 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_108"@en;
+  skos:notation "SOATM_108";
   skos:prefLabel "Dry deposition of N-components"@en .
 
 so:176 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_176"@en;
+  skos:notation "SOATM_176";
   skos:prefLabel "Eddy Covariance (CO2 flux and concentration, Latent heat flux, Sensible heat flux)"@en .
 
 so:014 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c4;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOBIO_014"@en;
+  skos:notation "SOBIO_014";
   skos:prefLabel "Flying insects"@en .
 
 so:015 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOBIO_015"@en;
+  skos:notation "SOBIO_015";
   skos:prefLabel "Vegetation phenology and Leaf Area Index - European scale"@en .
 
 so:016 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOBIO_016"@en;
+  skos:notation "SOBIO_016";
   skos:prefLabel "Vegetation phenology - site scale"@en .
 
 so:017 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c4;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOBIO_017"@en;
+  skos:notation "SOBIO_017";
   skos:prefLabel "Vegetation composition (mainly species level+abundance)"@en .
 
 so:018 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c4;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOBIO_018"@en;
+  skos:notation "SOBIO_018";
   skos:prefLabel "Birds, bats, frogs, insects using acoustic recording"@en .
 
 so:019 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c4;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOBIO_019"@en;
+  skos:notation "SOBIO_019";
   skos:prefLabel "Pollen and spores"@en .
 
 so:021 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c4;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOBIO_021"@en;
+  skos:notation "SOBIO_021";
   skos:prefLabel "eDNA Water"@en .
 
 so:022 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c4;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOBIO_022"@en;
+  skos:notation "SOBIO_022";
   skos:prefLabel "eDNA soil"@en .
 
 so:023 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_023"@en;
+  skos:notation "SOATM_023";
   skos:prefLabel "Vegetation aboveground biomass - forest (site scale)"@en .
 
 so:024 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_024"@en;
+  skos:notation "SOATM_024";
   skos:prefLabel "Vegetation aboveground biomass - non-forested sites"@en .
 
 so:025 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_025"@en;
+  skos:notation "SOATM_025";
   skos:prefLabel "Leaf area index - forests (site scale)"@en .
 
 so:026 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_026"@en;
+  skos:notation "SOATM_026";
   skos:prefLabel "Leaf area index - non-forested sites"@en .
 
 so:090 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_090"@en;
+  skos:notation "SOATM_090";
   skos:prefLabel "Gross primary production"@en .
 
 so:091 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_091"@en;
+  skos:notation "SOATM_091";
   skos:prefLabel "Transpiration (plants)"@en .
 
 so:092 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_092"@en;
+  skos:notation "SOATM_092";
   skos:prefLabel "Aboveground litterfall - forests"@en .
 
 so:095 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_095"@en;
+  skos:notation "SOATM_095";
   skos:prefLabel "Leaf C, N, K, P, Ca, Mg, Mn content - terrestrial"@en .
 
 so:096 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c4;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOBIO_096"@en;
+  skos:notation "SOBIO_096";
   skos:prefLabel "Clorophyll a (benthic, pelagic) - standing, running waters"@en .
 
 so:140 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_140"@en;
+  skos:notation "SOATM_140";
   skos:prefLabel "Vegetation structure - site scale"@en .
 
 so:177 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c5;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOATM_177"@en;
+  skos:notation "SOATM_177";
   skos:prefLabel "Tree growth"@en .
 
 so:003 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c2;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOGEO_003"@en;
+  skos:notation "SOGEO_003";
   skos:prefLabel "Soil chemical and physical characteristics"@en .
 
 so:048 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c2;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOGEO_048"@en;
+  skos:notation "SOGEO_048";
   skos:prefLabel "Percolation/infiltration - soil"@en .
 
 so:155 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c2;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOGEO_155"@en;
+  skos:notation "SOGEO_155";
   skos:prefLabel "Sediment (aquatic and marine) inventory"@en .
 
 so:167 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c2;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOGEO_167"@en;
+  skos:notation "SOGEO_167";
   skos:prefLabel "Soil water chemical characteristics"@en .
 
 so:004 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_004"@en;
+  skos:notation "SOHYD_004";
   skos:prefLabel "Profiles of physical and chemical waters characteristics - surface water (standing)"@en .
 
 so:005 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_005"@en;
+  skos:notation "SOHYD_005";
   skos:prefLabel "Physical and chemical water characteristics - surface water (running waters)"@en .
 
 so:006 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_006"@en;
+  skos:notation "SOHYD_006";
   skos:prefLabel "Physical and chemical water characteristics - groundwater"@en .
 
 so:010 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_010"@en;
+  skos:notation "SOHYD_010";
   skos:prefLabel "Water level - surface water (running water)"@en .
 
 so:011 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_011"@en;
+  skos:notation "SOHYD_011";
   skos:prefLabel "Ice cover/thickness (standing and transitional water)"@en .
 
 so:012 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_012"@en;
+  skos:notation "SOHYD_012";
   skos:prefLabel "Snow cover and depths"@en .
 
 so:058 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_058"@en;
+  skos:notation "SOHYD_058";
   skos:prefLabel "Stable isotopes (18O, 2H) - standing, running waters"@en .
 
 so:059 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_059"@en;
+  skos:notation "SOHYD_059";
   skos:prefLabel "Stable Isotopes (18O, 2H) - groundwater"@en .
 
 so:062 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_062"@en;
+  skos:notation "SOHYD_062";
   skos:prefLabel "Major ion concentrations: Cl, SO4, Br, Na, K, Mg, Ca, B - groundwater"@en .
 
 so:064 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_064"@en;
+  skos:notation "SOHYD_064";
   skos:prefLabel "Nutrient concentration: TP, SRP, TDN, NO3, NO2, NH4, DOC, DIC - groundwater"@en .
 
 so:164 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_164"@en;
+  skos:notation "SOHYD_164";
   skos:prefLabel "Glacier front variation"@en .
 
 so:165 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_165"@en;
+  skos:notation "SOHYD_165";
   skos:prefLabel "Glacier mass balance"@en .
 
 so:166 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_166"@en;
+  skos:notation "SOHYD_166";
   skos:prefLabel "Glacier area"@en .
 
 so:168 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_168"@en;
+  skos:notation "SOHYD_168";
   skos:prefLabel "Soil water content, soil temperature"@en .
 
 so:169 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_169"@en;
+  skos:notation "SOHYD_169";
   skos:prefLabel "Carbon concentration: DOC, DIC - running waters"@en .
 
 so:170 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_170"@en;
+  skos:notation "SOHYD_170";
   skos:prefLabel "Profiles of nutrient concentration: DOC, DIC - standing waters"@en .
 
 so:171 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_171"@en;
+  skos:notation "SOHYD_171";
   skos:prefLabel "Major ion concentrations: Cl, SO4, Br, Na, K, Mg, Ca, B, Silica - running/standing waters"@en .
 
 so:172 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_172"@en;
+  skos:notation "SOHYD_172";
   skos:prefLabel "Nutrient concentration: TP, SRP, TDN, NO3, NO2, NH4 - running waters"@en .
 
 so:173 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_173"@en;
+  skos:notation "SOHYD_173";
   skos:prefLabel "Profiles of nutrient concentration: TP, SRP, TDN, NO3, NO2, NH4 - standing waters"@en .
 
 so:174 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c3;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOHYD_174"@en;
+  skos:notation "SOHYD_174";
   skos:prefLabel "Secchi-Depth; standing waters and transitional waters"@en .
 
 so:001 a skos:Concept, iop:VariableSet;
   obo:RO_0002351 et:22065, et:22245, et:22264, et:22279, et:30067, et:30319, et:30321,
     et:30323, et:30324;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c2;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOGEO_001"@en;
+  skos:notation "SOGEO_001";
   skos:prefLabel "Soil inventory - pedological/geological characterization"@en .
 
 so:c1 a skos:Concept;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:exactMatch et:30317;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:narrowMatch so:030, so:031, so:032, so:036, so:037, so:040, so:042, so:043, so:044,
-    so:045, so:114, so:183, so:184;
   skos:narrower so:030, so:031, so:032, so:036, so:037, so:040, so:042, so:043, so:044,
     so:045, so:114, so:183, so:184;
   skos:prefLabel "Sociosphere"@en;
   skos:topConceptOf <http://vocabs.lter-europe.net/so/> .
 
 so:c2 a skos:Concept;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:exactMatch et:30316;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:narrowMatch so:001, so:003, so:048, so:155, so:167;
   skos:narrower so:001, so:003, so:048, so:155, so:167;
   skos:prefLabel "Geosphere"@en;
   skos:topConceptOf <http://vocabs.lter-europe.net/so/> .
 
 so:c3 a skos:Concept;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:exactMatch et:21922;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:narrowMatch so:004, so:005, so:006, so:010, so:011, so:012, so:058, so:059, so:062,
-    so:064, so:164, so:165, so:166, so:168, so:169, so:170, so:171, so:172, so:173, so:174;
   skos:narrower so:004, so:005, so:006, so:010, so:011, so:012, so:058, so:059, so:062,
     so:064, so:164, so:165, so:166, so:168, so:169, so:170, so:171, so:172, so:173, so:174;
   skos:prefLabel "Hydrosphere"@en;
   skos:topConceptOf <http://vocabs.lter-europe.net/so/> .
 
 so:c4 a skos:Concept;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:exactMatch et:21921;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:narrowMatch so:014, so:017, so:018, so:019, so:021, so:022, so:096;
   skos:narrower so:014, so:017, so:018, so:019, so:021, so:022, so:096;
   skos:prefLabel "Biosphere"@en;
   skos:topConceptOf <http://vocabs.lter-europe.net/so/> .
 
 so:c5 a skos:Concept;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2023-08-16"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:exactMatch et:21920;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:narrowMatch so:015, so:016, so:023, so:024, so:025, so:026, so:027, so:028, so:090,
-    so:091, so:092, so:095, so:098, so:103, so:108, so:140, so:176, so:177;
   skos:narrower so:015, so:016, so:023, so:024, so:025, so:026, so:027, so:028, so:090,
     so:091, so:092, so:095, so:098, so:103, so:108, so:140, so:176, so:177;
   skos:prefLabel "Atmosphere"@en;
   skos:topConceptOf <http://vocabs.lter-europe.net/so/> .
 
 so:031 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_031"@en;
+  skos:notation "SOSOC_031";
   skos:prefLabel "Yield (cropland, grassland, forest, fishery)"@en .
 
 so:030 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_030"@en;
+  skos:notation "SOSOC_030";
   skos:prefLabel "Land-based income"@en .
 
 so:114 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_114"@en;
+  skos:notation "SOSOC_114";
   skos:prefLabel "Livestock"@en .
 
 so:032 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_032"@en;
+  skos:notation "SOSOC_032";
   skos:prefLabel "Governance structure and character"@en .
 
 so:036 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_036"@en;
+  skos:notation "SOSOC_036";
   skos:prefLabel "Land cover, land use, land cover change, land use change - CORINE"@en .
 
 so:037 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_037"@en;
+  skos:notation "SOSOC_037";
   skos:prefLabel "Land cover, land use, land cover change, land use change (Statistics)"@en .
 
 so:040 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_040"@en;
+  skos:notation "SOSOC_040";
   skos:prefLabel "Ecosystem services profile"@en .
 
 so:042 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_042"@en;
+  skos:notation "SOSOC_042";
   skos:prefLabel "Economics (GDP per capita; Per capita income)"@en .
 
 so:043 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_043"@en;
+  skos:notation "SOSOC_043";
   skos:prefLabel "Demography"@en .
 
 so:044 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_044"@en;
+  skos:notation "SOSOC_044";
   skos:prefLabel "Status of employment"@en .
 
 so:045 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_045"@en;
+  skos:notation "SOSOC_045";
   skos:prefLabel "Population consumption statistics"@en .
 
 so:183 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_183"@en;
+  skos:notation "SOSOC_183";
   skos:prefLabel "Resource use"@en .
 
 so:184 a skos:Concept, iop:VariableSet;
-  dct:contributor <https://orcid.org/0000-0002-7997-219X>, <https://orcid.org/0000-0003-2195-3997>;
+  dct:contributor <https://orcid.org/0000-0002-7997-219X>;
   dct:created "2024-06-24"^^xsd:date;
   dct:creator <http://purl.org/np/RAjk9ru697It_UawXK1gvq-mpaOdGlwyhNb9nF2tfEE2A>;
-  dct:modified "2025-12-12"^^xsd:date;
+  dct:modified "2026-12-04"^^xsd:date;
   skos:broader so:c1;
   skos:inScheme <http://vocabs.lter-europe.net/so/>;
-  skos:notation "SOSOC_184"@en;
+  skos:notation "SOSOC_184";
   skos:prefLabel "Subsidies programs / schemas"@en .
+
+<http://vocabs.lter-europe.net/so/> a owl:Ontology .
